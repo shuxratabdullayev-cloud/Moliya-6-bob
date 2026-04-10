@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6-BOB: Buxgalteriya O'tkazmalari Simulyatori | FAXR MADAD KONSALT</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0d2b6e;--blue:#1a56b0;--blue2:#3b82f6;
+  --gold:#f0a500;--gold2:#fbbf24;
+  --green:#16a34a;--red:#dc2626;--purple:#7c3aed;
+  --orange:#ea580c;--teal:#0891b2;
+  --bg:#eef2f9;--white:#fff;--gray:#94a3b8;
+  --text:#1e293b;--sh:0 4px 24px rgba(13,43,110,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* HEADER */
+.hdr{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:13px 18px;display:flex;align-items:center;gap:13px;box-shadow:0 4px 20px rgba(13,43,110,.32);position:sticky;top:0;z-index:100}
+.logo{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-weight:800;font-size:6.5px;line-height:1.25;text-align:center;color:#fff;flex-shrink:0}
+.logo span{font-size:10px;font-weight:900;color:var(--gold)}
+.hi h1{font-family:'Montserrat',sans-serif;font-size:15px;font-weight:800}
+.hi p{font-size:11px;opacity:.75;margin-top:1px}
+.hbadge{margin-left:auto;background:var(--gold);color:var(--navy);padding:5px 13px;border-radius:20px;font-family:'Montserrat',sans-serif;font-weight:800;font-size:11px;white-space:nowrap}
+
+/* TABS */
+.tabs{background:#fff;border-bottom:2px solid #dde6f5;display:flex;overflow-x:auto;position:sticky;top:76px;z-index:99;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.tabs::-webkit-scrollbar{height:3px}
+.tabs::-webkit-scrollbar-thumb{background:var(--blue2);border-radius:3px}
+.tb{padding:11px 16px;cursor:pointer;border:none;background:none;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:#94a3b8;border-bottom:3px solid transparent;white-space:nowrap;transition:all .2s;display:flex;align-items:center;gap:5px}
+.tb.on{color:var(--blue);border-bottom-color:var(--blue)}
+.tb:hover{color:var(--blue);background:#f0f4ff}
+
+/* SECTIONS */
+.sec{display:none;padding:22px 18px;max-width:900px;margin:0 auto}
+.sec.on{display:block}
+.stitle{font-family:'Montserrat',sans-serif;font-size:21px;font-weight:900;color:var(--navy);margin-bottom:5px}
+.ssub{font-size:13px;color:var(--gray);margin-bottom:22px}
+
+/* ── INFOGRAFIKA ── */
+.hero{background:linear-gradient(135deg,var(--navy),var(--blue));border-radius:20px;padding:26px 24px;color:#fff;text-align:center;margin-bottom:22px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hero h2{font-family:'Montserrat',sans-serif;font-size:25px;font-weight:900}
+.hero p{font-size:13px;opacity:.85;margin-top:6px}
+.frml{background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.3);border-radius:14px;padding:12px 20px;margin-top:16px;display:inline-block;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:800}
+.frml em{color:var(--gold);font-style:normal}
+
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.ic{background:#fff;border-radius:16px;padding:18px;box-shadow:var(--sh);border-left:5px solid var(--blue);transition:transform .2s}
+.ic:hover{transform:translateY(-3px)}
+.ic.b1{border-left-color:#3b82f6}.ic.b2{border-left-color:#16a34a}.ic.b3{border-left-color:#f0a500}
+.ic.b4{border-left-color:#7c3aed}.ic.b5{border-left-color:#ea580c}.ic.b6{border-left-color:#0891b2}
+.ic.full{grid-column:1/-1}
+.ic .ii{font-size:26px;margin-bottom:8px}
+.ic .it{font-size:10px;font-weight:700;color:var(--gray);letter-spacing:1px;text-transform:uppercase}
+.ic .in{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:800;color:var(--navy);margin:4px 0}
+.ic .ib{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:#f0f4ff;color:var(--blue);display:inline-block;margin:3px 0}
+.ic .id{font-size:12px;color:var(--gray);margin-top:5px;line-height:1.55}
+
+.ptbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
+.ptbl th{background:var(--navy);color:#fff;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;padding:9px 11px;text-align:left}
+.ptbl td{padding:8px 11px;border-bottom:1px solid #e2e8f0;vertical-align:top}
+.ptbl tr:nth-child(even) td{background:#f8fafc}
+.ptbl tr:hover td{background:#eff6ff}
+.pv{background:#dbeafe;color:#1d4ed8;padding:2px 7px;border-radius:8px;font-size:10.5px;font-weight:700;font-family:'Montserrat',sans-serif}
+.pv2{background:#dcfce7;color:#15803d;padding:2px 7px;border-radius:8px;font-size:10.5px;font-weight:700;font-family:'Montserrat',sans-serif}
+
+.prov-card{background:#fff;border-radius:14px;padding:16px;box-shadow:var(--sh);border:1.5px solid #e2e8f0;margin-bottom:10px}
+.prov-card .pc-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.prov-card .pc-num{background:var(--navy);color:#fff;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:800;padding:3px 9px;border-radius:20px}
+.prov-card .pc-title{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:800;color:var(--text)}
+.prov-line{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12.5px}
+.prov-dt{background:#dbeafe;color:#1d4ed8;padding:3px 10px;border-radius:8px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:12px;min-width:80px;text-align:center}
+.prov-kt{background:#dcfce7;color:#15803d;padding:3px 10px;border-radius:8px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:12px;min-width:80px;text-align:center}
+.prov-sum{background:#fef3c7;color:#b45309;padding:3px 10px;border-radius:8px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:12px}
+.prov-arrow{color:var(--gray);font-size:14px}
+
+/* ── FLESHKARTALAR ── */
+.fcg{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.fc{height:165px;cursor:pointer;perspective:1000px}
+.fci{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.fc.fl .fci{transform:rotateY(180deg)}
+.fcf,.fcb{position:absolute;width:100%;height:100%;border-radius:16px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center;box-shadow:var(--sh)}
+.fcf{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff}
+.fcb{background:#fff;color:var(--text);transform:rotateY(180deg);border:2px solid var(--blue2)}
+.fcico{font-size:24px;margin-bottom:8px}
+.fct{font-family:'Montserrat',sans-serif;font-size:14px;font-weight:800}
+.fch{font-size:10px;opacity:.7;margin-top:6px}
+.fcd{font-size:12px;line-height:1.55}
+.fcd strong{color:var(--blue);font-family:'Montserrat',sans-serif}
+.fce{font-size:11px;color:var(--gray);margin-top:6px;font-style:italic}
+.fci2{text-align:center;margin-top:14px;font-size:12px;color:var(--gray)}
+
+/* ── WHEEL ── */
+.wlyt{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.wwrap{display:flex;flex-direction:column;align-items:center}
+.wptr{width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:32px solid var(--gold);filter:drop-shadow(0 3px 6px rgba(0,0,0,.3));margin-bottom:-4px;position:relative;z-index:10}
+#wCv{border-radius:50%;box-shadow:0 8px 40px rgba(13,43,110,.25);display:block}
+.wcr{position:relative}
+.wcbtn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#d08000);border:4px solid #fff;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:800;color:var(--navy);box-shadow:0 4px 14px rgba(0,0,0,.3);transition:transform .2s;display:flex;align-items:center;justify-content:center;line-height:1.2;text-align:center}
+.wcbtn:hover{transform:translate(-50%,-50%) scale(1.1)}
+.wcbtn:disabled{opacity:.5;cursor:not-allowed}
+.wst{background:#fff;border-radius:16px;padding:18px;box-shadow:var(--sh)}
+.wst h3{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:800;color:var(--navy);margin-bottom:13px}
+.wrow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f0f4ff;font-size:13px}
+.wrow:last-of-type{border-bottom:none}
+.wval{font-family:'Montserrat',sans-serif;font-weight:800;color:var(--blue);font-size:17px}
+.wpbw{background:#e2e8f0;border-radius:20px;height:8px;margin-top:11px;overflow:hidden}
+.wpb{height:100%;background:linear-gradient(90deg,var(--blue),var(--gold));border-radius:20px;transition:width .4s;width:0%}
+.wbig{font-family:'Montserrat',sans-serif;font-size:46px;font-weight:900;color:var(--navy);text-align:center;margin:8px 0}
+.wlbl{font-size:12px;color:var(--gray);text-align:center}
+
+/* MODAL */
+.qm{display:none;position:fixed;inset:0;z-index:200;background:rgba(13,43,110,.6);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px}
+.qm.on{display:flex}
+.qb{background:#fff;border-radius:24px;padding:26px;max-width:500px;width:100%;box-shadow:0 20px 60px rgba(13,43,110,.3);animation:pop .3s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.qhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.qnm{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--gray);letter-spacing:1px}
+.qtm{width:44px;height:44px;border-radius:50%;background:conic-gradient(var(--blue) var(--p,100%),#e2e8f0 0%);display:flex;align-items:center;justify-content:center}
+.qtmi{width:32px;height:32px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:800;color:var(--navy)}
+.qtx{font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;color:var(--navy);margin-bottom:18px;line-height:1.45}
+.qop{display:grid;gap:9px}
+.qo{padding:12px 14px;border-radius:12px;border:2px solid #e2e8f0;cursor:pointer;font-size:13px;font-weight:600;text-align:left;transition:all .15s;background:#fafbfe;display:flex;align-items:center;gap:9px}
+.qo:hover{border-color:var(--blue);background:#eff6ff}
+.qo.ok{border-color:var(--green);background:#f0fdf4;color:var(--green)}
+.qo.no{border-color:var(--red);background:#fef2f2;color:var(--red)}
+.qo.off{pointer-events:none}
+.ol{width:25px;height:25px;border-radius:50%;background:#e2e8f0;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.qo.ok .ol{background:var(--green);color:#fff}
+.qo.no .ol{background:var(--red);color:#fff}
+.qfb{display:none;text-align:center;margin-top:14px;font-family:'Montserrat',sans-serif;font-weight:700}
+.qfb.on{display:block}
+.qnx{display:none;width:100%;margin-top:12px;padding:12px;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border:none;border-radius:12px;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700}
+.qnx.on{display:block}
+.qnx:hover{opacity:.9}
+
+/* TESTS */
+.tst{background:#fff;border-radius:20px;padding:30px;box-shadow:var(--sh);text-align:center}
+.tst .ti{font-size:46px;margin-bottom:14px}
+.tst h2{font-family:'Montserrat',sans-serif;font-size:19px;font-weight:900;color:var(--navy)}
+.tst p{font-size:13px;color:var(--gray);margin:8px 0 22px;line-height:1.6}
+.sbtn{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border:none;padding:13px 34px;border-radius:14px;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(13,43,110,.3);transition:transform .2s}
+.sbtn:hover{transform:translateY(-2px)}
+.ta{display:none}
+.ta.on{display:block}
+.tpr{background:#fff;border-radius:14px;padding:14px 18px;margin-bottom:16px;display:flex;align-items:center;gap:14px;box-shadow:var(--sh)}
+.tpl{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--gray);white-space:nowrap}
+.tpbw{flex:1;height:8px;background:#e2e8f0;border-radius:20px;overflow:hidden}
+.tpb{height:100%;background:linear-gradient(90deg,var(--blue),var(--gold));border-radius:20px;transition:width .4s}
+.tps{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:800;color:var(--blue);white-space:nowrap}
+.tpt{font-family:'Montserrat',sans-serif;font-size:15px;font-weight:800;color:var(--navy);white-space:nowrap}
+.tqb{background:#fff;border-radius:20px;padding:22px;box-shadow:var(--sh)}
+.tqm{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:var(--gray);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.tqt{font-family:'Montserrat',sans-serif;font-size:14px;font-weight:700;color:var(--navy);margin-bottom:18px;line-height:1.5}
+.tqop{display:grid;gap:9px}
+.tqo{padding:12px 14px;border-radius:12px;border:2px solid #e2e8f0;cursor:pointer;font-size:13px;font-weight:600;transition:all .15s;background:#fafbfe;display:flex;align-items:center;gap:9px}
+.tqo:hover{border-color:var(--blue);background:#eff6ff}
+.tqo.ok{border-color:var(--green);background:#f0fdf4;color:var(--green)}
+.tqo.no{border-color:var(--red);background:#fef2f2;color:var(--red)}
+.tqo.off{pointer-events:none}
+.tl{width:27px;height:27px;border-radius:50%;background:#e2e8f0;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s,color .2s}
+.tqo.ok .tl{background:var(--green);color:#fff}
+.tqo.no .tl{background:var(--red);color:#fff}
+.tnx{display:none;width:100%;margin-top:14px;padding:12px;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border:none;border-radius:12px;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700}
+.tnx.on{display:block}
+.tnx:hover{opacity:.9}
+.bg2{display:inline-block;background:#fef3c7;color:#b45309;border:1.5px solid #fde68a;border-radius:8px;padding:3px 10px;font-size:10px;font-weight:700;font-family:'Montserrat',sans-serif;margin-bottom:8px;letter-spacing:.5px}
+.bg3{display:inline-block;background:#ede9fe;color:#6d28d9;border:1.5px solid #ddd6fe;border-radius:8px;padding:3px 10px;font-size:10px;font-weight:700;font-family:'Montserrat',sans-serif;margin-bottom:8px;letter-spacing:.5px}
+
+/* RESULT */
+.rb{background:#fff;border-radius:20px;padding:30px;box-shadow:var(--sh);text-align:center;animation:pop .4s cubic-bezier(.34,1.56,.64,1)}
+.rb .ri{font-size:60px;margin-bottom:14px}
+.rb h2{font-family:'Montserrat',sans-serif;font-size:22px;font-weight:900;color:var(--navy)}
+.rb .rs{font-family:'Montserrat',sans-serif;font-size:54px;font-weight:900;color:var(--blue);margin:10px 0}
+.rb .rsb{font-size:13px;color:var(--gray);margin-bottom:22px}
+.rb .rst{font-size:30px;margin:6px 0}
+.rmsg{font-size:14px;font-weight:600;color:var(--text);margin-bottom:18px}
+.rbtn{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border:none;padding:12px 30px;border-radius:12px;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;cursor:pointer}
+.rbtn:hover{opacity:.9}
+
+/* FX */
+.fwov{position:fixed;inset:0;pointer-events:none;z-index:500;display:none}
+.fwov.on{display:block}
+.sp{position:absolute;width:8px;height:8px;border-radius:50%;animation:sf 1s ease-out forwards}
+@keyframes sf{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+.flov{position:fixed;inset:0;z-index:490;pointer-events:none;opacity:0;transition:opacity .1s}
+.flov.on{opacity:.3;background:radial-gradient(circle,#fff 0%,transparent 70%)}
+
+/* MUSIC */
+.mbtn{position:fixed;bottom:18px;right:18px;z-index:600;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border:none;cursor:pointer;font-size:18px;box-shadow:0 4px 16px rgba(13,43,110,.35);transition:transform .2s}
+.mbtn:hover{transform:scale(1.1)}
+
+@media(max-width:600px){
+  .ig{grid-template-columns:1fr}.fcg{grid-template-columns:1fr}
+  .wlyt{grid-template-columns:1fr}.ic.full{grid-column:1}
+  #wCv{width:270px!important;height:270px!important}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="logo">FAXR<br>MADAD<br><span>FMK</span></div>
+  <div class="hi">
+    <h1>6-BOB: Buxgalteriya O'tkazmalari</h1>
+    <p>FAXR MADAD KONSALT · Buxgalteriya Maktabi</p>
+  </div>
+  <div class="hbadge">6-BOB</div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tb on"  onclick="showTab('info')">📊 Infografika</button>
+  <button class="tb"     onclick="showTab('flash')">🗂️ Fleshkartalar</button>
+  <button class="tb"     onclick="showTab('wheel')">🎡 Omad G'ildiragi</button>
+  <button class="tb"     onclick="showTab('t1')">📝 1-Test: Nazariy</button>
+  <button class="tb"     onclick="showTab('t2')">🧠 2-Test: Tanqidiy</button>
+  <button class="tb"     onclick="showTab('t3')">⚙️ 3-Test: O'tkazmalar</button>
+</div>
+
+<!-- ═══ INFOGRAFIKA ═══ -->
+<div class="sec on" id="tab-info">
+  <div class="hero">
+    <h2>🔄 Buxgalteriya O'tkazmalari</h2>
+    <p>Pul izini quvamiz — ikki yoqlama yozuv siri</p>
+    <div class="frml">
+      <em>Dt</em> [Debet schyot] &nbsp;/&nbsp; <em>Kt</em> [Kredit schyot] &nbsp;=&nbsp; <em>Summa</em>
+    </div>
+  </div>
+
+  <div class="ig">
+    <div class="ic b1">
+      <div class="ii">🔄</div>
+      <div class="it">Asosiy qoida</div>
+      <div class="in">IKI YOQLAMA YOZUV</div>
+      <div class="ib">Har operatsiya — 2 schyot</div>
+      <div class="id">Bitta schyot Debetiga yozilgan summa, boshqa schyot Kreditiga ham aynan o'sha summada yoziladi. <b>Dt jami = Kt jami</b> — bu hech buzilmaydi.</div>
+    </div>
+    <div class="ic b2">
+      <div class="ii">👜</div>
+      <div class="it">Analogiya</div>
+      <div class="in">CHO'NTAK VA SUMKA</div>
+      <div class="ib">Pul bir joydan boshqaga o'tadi</div>
+      <div class="id">500 000 so'm to'y uchun sarflandi: pul cho'ntakdan chiqdi → to'y xarajatiga aylandi. Buxgalteriyada ham xuddi shunday!</div>
+    </div>
+    <div class="ic b3">
+      <div class="ii">📋</div>
+      <div class="it">Ta'rif</div>
+      <div class="in">O'TKAZMA (PROVODKA)</div>
+      <div class="ib">Schyotkorrespondensiyasi</div>
+      <div class="id">Operatsiyani qayd etish usuli: <b>Dt [schyot] / Kt [schyot] [summa]</b>. Oddiy o'tkazma: 1 Dt + 1 Kt. Murakkab: 1 Dt + bir nechta Kt yoki aksincha.</div>
+    </div>
+    <div class="ic b4">
+      <div class="ii">🔢</div>
+      <div class="it">7 qadam</div>
+      <div class="in">O'TKAZMADAN HISOBOTGA</div>
+      <div class="ib">Provodkadan balansga yo'l</div>
+      <div class="id">1) Provodkalar → 2) Aylanmalar → 3) Yakuniy saldo → 4) Sinov balansi → 5) F/Z hisoboti → 6) Tranzit schyotlar yopiladi → 7) Yakuniy balans.</div>
+    </div>
+
+    <!-- 8 TUR OPERATSIYA -->
+    <div class="ic b5 full">
+      <div class="ii">📑</div>
+      <div class="it">8 turdagi operatsiya va ularning o'tkazmalari</div>
+      <div class="in">BARCHA 8 TURGA PROVODKA NAMUNALARI</div>
+      <table class="ptbl">
+        <tr><th>#</th><th>Operatsiya turi</th><th>Debet</th><th>Kredit</th><th>Misol</th></tr>
+        <tr><td><b>1</b></td><td>Aktiv → boshqa aktivga</td><td><span class="pv">Dt Tovarlar 2900</span></td><td><span class="pv2">Kt Kassa 5000</span></td><td>Do'kondan naqd tovar olindi</td></tr>
+        <tr><td><b>2</b></td><td>Aktiv ↑ + Majburiyat ↑</td><td><span class="pv">Dt Tovarlar 2900</span></td><td><span class="pv2">Kt Mol yet. 6010</span></td><td>Kreditga tovar olindi</td></tr>
+        <tr><td><b>3</b></td><td>Aktiv ↓ + Majburiyat ↓</td><td><span class="pv">Dt Mol yet. 6010</span></td><td><span class="pv2">Kt Bank 5100</span></td><td>Mol yetkazuvchiga to'landi</td></tr>
+        <tr><td><b>4</b></td><td>Passiv → boshqa pasivga</td><td><span class="pv">Dt Kredit uzun 7010</span></td><td><span class="pv2">Kt Kredit qisqa 6010</span></td><td>Uzoq → qisqa muddatga o'tdi</td></tr>
+        <tr><td><b>5</b></td><td>Aktiv ↑ + Daromad</td><td><span class="pv">Dt Kassa 5000</span></td><td><span class="pv2">Kt Daromad 9000</span></td><td>Xizmat uchun naqd olindi</td></tr>
+        <tr><td><b>6</b></td><td>Majburiyat ↓ + Daromad</td><td><span class="pv">Dt Bo'nak 6300</span></td><td><span class="pv2">Kt Daromad 9000</span></td><td>Avans bo'yicha xizmat ko'rsatildi</td></tr>
+        <tr><td><b>7</b></td><td>Aktiv ↓ + Xarajat</td><td><span class="pv">Dt Tannarx 9100</span></td><td><span class="pv2">Kt Materiallar 1000</span></td><td>Material ishlab chiqarishga ketdi</td></tr>
+        <tr><td><b>8</b></td><td>Majburiyat ↑ + Xarajat</td><td><span class="pv">Dt Xarajat 9400</span></td><td><span class="pv2">Kt Ish haqi 6700</span></td><td>Ish haqi hisoblandi, to'lanmadi</td></tr>
+      </table>
+    </div>
+
+    <!-- MURAKKAB O'TKAZMA -->
+    <div class="ic b6 full">
+      <div class="ii">🔀</div>
+      <div class="it">Murakkab o'tkazma namunasi</div>
+      <div class="in">MURAKKAB PROVODKA — 1 Dt va BIR NECHA Kt</div>
+      <div class="id" style="margin-top:10px">
+        <div class="prov-card">
+          <div class="pc-top"><span class="pc-num">MISOL</span><span class="pc-title">Xodimga 3 mln so'm ish haqi berildi: 1 mln naqd + 2 mln bank kartasiga</span></div>
+          <div class="prov-line"><span class="prov-dt">Dt 6700</span><span class="prov-arrow">→</span><span class="prov-kt">Kt 5000</span><span class="prov-sum">1 000 000</span><span style="font-size:12px;color:var(--gray)">Naqd qism</span></div>
+          <div class="prov-line"><span class="prov-dt">Dt 6700</span><span class="prov-arrow">→</span><span class="prov-kt">Kt 5100</span><span class="prov-sum">2 000 000</span><span style="font-size:12px;color:var(--gray)">Bank qismi</span></div>
+          <div style="margin-top:8px;font-size:12px;color:var(--green);font-weight:700">✅ Tekshiruv: Dt 3 000 000 = Kt (1 000 000 + 2 000 000) ✓</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRANZIT SCHYOTLAR YOPILISHI -->
+    <div class="ic b1 full">
+      <div class="ii">🔁</div>
+      <div class="it">Davr oxirida tranzit schyotlarni yopish</div>
+      <div class="in">DAROMAD = 70 000 · XARAJAT = 40 000 · SOF FOYDA = 30 000</div>
+      <div class="id" style="margin-top:10px">
+        <div class="prov-card">
+          <div class="pc-top"><span class="pc-num">1-QADAM</span><span class="pc-title">Daromad schyoti yopildi</span></div>
+          <div class="prov-line"><span class="prov-dt">Dt 9000</span><span class="prov-arrow">→</span><span class="prov-kt">Kt 9900</span><span class="prov-sum">70 000</span></div>
+        </div>
+        <div class="prov-card">
+          <div class="pc-top"><span class="pc-num">2-QADAM</span><span class="pc-title">Xarajat schyoti yopildi</span></div>
+          <div class="prov-line"><span class="prov-dt">Dt 9900</span><span class="prov-arrow">→</span><span class="prov-kt">Kt 9400</span><span class="prov-sum">40 000</span></div>
+        </div>
+        <div class="prov-card">
+          <div class="pc-top"><span class="pc-num">3-QADAM</span><span class="pc-title">Sof foyda kapitalga o'tdi</span></div>
+          <div class="prov-line"><span class="prov-dt">Dt 9900</span><span class="prov-arrow">→</span><span class="prov-kt">Kt 8700</span><span class="prov-sum">30 000</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FLESHKARTALAR ═══ -->
+<div class="sec" id="tab-flash">
+  <div class="stitle">🗂️ Fleshkartalar</div>
+  <p class="ssub">Kartani bosing — boshqa tomonni ko'ring! Har ikki tomoni ham muhim.</p>
+  <div class="fcg">
+
+    <div class="fc" onclick="this.classList.toggle('fl')">
+      <div class="fci">
+        <div class="fcf"><div class="fcico">🔄</div><div class="fct">IKI YOQLAMA YOZUV</div><div class="fch">👆 Bosing — ta'rifini ko'ring</div></div>
+        <div class="fcb"><div class="fcd">Har bir operatsiyada <strong>kamida 2 schyot</strong> ishtirok etadi.<br>Dt yig'indisi = Kt yig'indisi — bu <strong>asosiy qoida</strong>!</div><div class="fce">21-son BHMS, 4-bob</div></div>
+      </div>
+    </div>
+
+    <div class="fc" onclick="this.classList.toggle('fl')">
+      <div class="fci">
+        <div class="fcf"><div class="fcico">📋</div><div class="fct">ODDIY O'TKAZMA</div><div class="fch">👆 Bosing — ta'rifini ko'ring</div></div>
+        <div class="fcb"><div class="fcd"><strong>Oddiy o'tkazma</strong> — 1 ta Debet + 1 ta Kredit schyot.</div><div class="fce">Misol: Dt 5000 / Kt 9000 = 800 000<br>(Xizmat ko'rsatildi, naqd olindi)</div></div>
+      </div>
+    </div>
+
+    <div class="fc" onclick="this.classList.toggle('fl')">
+      <div class="fci">
+        <div class="fcf"><div class="fcico">🔀</div><div class="fct">MURAKKAB O'TKAZMA</div><div class="fch">👆 Bosing — ta'rifini ko'ring</div></div>
+        <div class="fcb"><div class="fcd"><strong>Murakkab o'tkazma</strong> — 1 Debet va bir nechta Kredit (yoki aksincha). Dt jami = Kt jami bo'lishi shart.</div><div class="fce">Misol: Dt 6700 / Kt 5000 + Kt 5100</div></div>
+      </div>
+    </div>
+
+    <div class="fc" onclick="this.classList.toggle('fl')">
+      <div class="fci">
+        <div class="fcf"><div class="fcico">💰</div><div class="fct">PUL ≠ XARAJAT</div><div class="fch">👆 Bosing — qoidani ko'ring</div></div>
+        <div class="fcb"><div class="fcd">Pul berib tovar oldik → <strong>XARAJAT EMAS</strong> (aktiv almashdi).<br>Material sarflandi → <strong>XARAJAT</strong> (aktiv yo'q bo'ldi).</div><div class="fce">Xarajat pul emas, resurs YO'Q BO'LGANDA!</div></div>
+      </div>
+    </div>
+
+    <div class="fc" onclick="this.classList.toggle('fl')">
+      <div class="fci">
+        <div class="fcf"><div class="fcico">📈</div><div class="fct">5-TUR O'TKAZMA</div><div class="fch">👆 Bosing — misolni ko'ring</div></div>
+        <div class="fcb"><div class="fcd"><strong>Aktiv ↑ + Daromad:</strong><br>Xizmat ko'rsatildi, naqd olindi.</div><div class="fce">Dt 5000 Kassa / Kt 9000 Daromad<br>Dt 4800 Debitor / Kt 9000 Daromad</div></div>
+      </div>
+    </div>
+
+    <div class="fc" onclick="this.classList.toggle('fl')">
+      <div class="fci">
+        <div class="fcf"><div class="fcico">📉</div><div class="fct">7-TUR O'TKAZMA</div><div class="fch">👆 Bosing — misolni ko'ring</div></div>
+        <div class="fcb"><div class="fcd"><strong>Aktiv ↓ + Xarajat:</strong><br>Material ishlab chiqarishga sarflandi.</div><div class="fce">Dt 9100 Tannarx / Kt 1000 Material<br>Dt 9400 Xarajat / Kt 5100 Bank</div></div>
+      </div>
+    </div>
+
+    <div class="fc" onclick="this.classList.toggle('fl')">
+      <div class="fci">
+        <div class="fcf"><div class="fcico">🔁</div><div class="fct">TRANZIT SCHYOT YOPISH</div><div class="fch">👆 Bosing — qoidani ko'ring</div></div>
+        <div class="fcb"><div class="fcd">Davr oxirida 9000 va 9400 schyotlar <strong>9900</strong> orqali yopiladi. Sof foyda <strong>8700</strong> (kapital)ga o'tkaziladi.</div><div class="fce">Dt 9000 / Kt 9900; Dt 9900 / Kt 9400; Dt 9900 / Kt 8700</div></div>
+      </div>
+    </div>
+
+    <div class="fc" onclick="this.classList.toggle('fl')">
+      <div class="fci">
+        <div class="fcf"><div class="fcico">✅</div><div class="fct">SINOV BALANSI</div><div class="fch">👆 Bosing — ta'rifini ko'ring</div></div>
+        <div class="fcb"><div class="fcd"><strong>Sinov balansi</strong> — barcha schyotlar bo'yicha Dt aylanmalar yig'indisi = Kt aylanmalar yig'indisini tekshirish.</div><div class="fce">Teng bo'lmasa — qaerda xato borligini qidiring!</div></div>
+      </div>
+    </div>
+
+    <div class="fc" onclick="this.classList.toggle('fl')">
+      <div class="fci">
+        <div class="fcf"><div class="fcico">📦</div><div class="fct">2-TUR O'TKAZMA</div><div class="fch">👆 Bosing — misolni ko'ring</div></div>
+        <div class="fcb"><div class="fcd"><strong>Aktiv ↑ + Majburiyat ↑:</strong><br>Kreditga tovar olindi.</div><div class="fce">Dt 2900 Tovarlar / Kt 6010 Mol yetkazuvchi</div></div>
+      </div>
+    </div>
+
+    <div class="fc" onclick="this.classList.toggle('fl')">
+      <div class="fci">
+        <div class="fcf"><div class="fcico">💳</div><div class="fct">6-TUR O'TKAZMA</div><div class="fch">👆 Bosing — misolni ko'ring</div></div>
+        <div class="fcb"><div class="fcd"><strong>Majburiyat ↓ + Daromad:</strong><br>Avans bo'yicha xizmat ko'rsatildi.</div><div class="fce">Dt 6300 Olingan bo'nak / Kt 9000 Daromad</div></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="fci2">💡 Jami 10 ta fleshkarta. Bosib aylantiring!</div>
+</div>
+
+<!-- ═══ WHEEL ═══ -->
+<div class="sec" id="tab-wheel">
+  <div class="stitle">🎡 Omad G'ildiragi</div>
+  <p class="ssub">G'ildirakni aylantiring — savol chiqadi! 20 ta savol, har biriga 20 soniya.</p>
+  <div class="wlyt">
+    <div class="wwrap">
+      <div class="wptr"></div>
+      <div class="wcr">
+        <canvas id="wCv" width="310" height="310"></canvas>
+        <button class="wcbtn" id="spinBtn" onclick="spinW()">AYLAN<br>TIRISH</button>
+      </div>
+    </div>
+    <div class="wst">
+      <h3>🏆 Natijalar</h3>
+      <div class="wrow"><span>Savollar</span><div class="wval" id="wQ">0 / 20</div></div>
+      <div class="wrow"><span>✅ To'g'ri</span><div class="wval" id="wC">0</div></div>
+      <div class="wrow"><span>❌ Noto'g'ri</span><div class="wval" id="wW">0</div></div>
+      <div class="wrow"><span>⭐ Ball</span><div class="wval" id="wS">0</div></div>
+      <div class="wpbw"><div class="wpb" id="wPb"></div></div>
+      <div class="wlbl" style="margin-top:14px">Umumiy ball</div>
+      <div class="wbig" id="wBig">0</div>
+      <div id="wDone" style="display:none;text-align:center;margin-top:10px">
+        <div style="font-family:'Montserrat',sans-serif;font-weight:800;color:var(--navy);font-size:15px">🎉 Barcha savollar tugadi!</div>
+        <button class="rbtn" style="margin-top:12px" onclick="resetW()">🔄 Qayta boshlash</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TEST 1 ═══ -->
+<div class="sec" id="tab-t1">
+  <div class="stitle">📝 1-Test: Nazariy Savollar</div>
+  <p class="ssub">Buxgalteriya o'tkazmalari bo'yicha 10 ta nazariy savol. 30 soniya vaqt.</p>
+  <div class="tst" id="t1s"><div class="ti">🎯</div><h2>Nazariy Test</h2><p>Ikki yoqlama yozuv, provodka turlari,<br>tranzit schyotlar va operatsiya turlari.<br>Har bir savol uchun 30 soniya!</p><button class="sbtn" onclick="startT(1)">▶️ Testni Boshlash</button></div>
+  <div class="ta" id="t1a">
+    <div class="tpr"><span class="tpl">SAVOL <span id="t1n">1</span>/10</span><div class="tpbw"><div class="tpb" id="t1pb"></div></div><span class="tps">✅<span id="t1c">0</span> ❌<span id="t1w">0</span></span><span class="tpt" id="t1tm">⏱ 30</span></div>
+    <div class="tqb"><div class="tqm" id="t1mt">SAVOL 1</div><div class="tqt" id="t1qt"></div><div class="tqop" id="t1op"></div><button class="tnx" id="t1nx" onclick="nextQ(1)">Keyingi savol →</button></div>
+  </div>
+  <div id="t1r" style="display:none"></div>
+</div>
+
+<!-- ═══ TEST 2 ═══ -->
+<div class="sec" id="tab-t2">
+  <div class="stitle">🧠 2-Test: Tanqidiy Fikrlash</div>
+  <p class="ssub">Noto'g'rini, yetishmayotganni yoki xatoni toping! 10 ta savol, 30 soniya.</p>
+  <div class="tst" id="t2s"><div class="ti">🔍</div><h2>Tanqidiy Fikrlash Testi</h2><p>«Nima noto'g'ri?», «Nima yetishmayapti?»,<br>«Qanday tuzatamiz?» shaklidagi savollar.<br>Har bir savol uchun 30 soniya!</p><button class="sbtn" onclick="startT(2)">▶️ Testni Boshlash</button></div>
+  <div class="ta" id="t2a">
+    <div class="tpr"><span class="tpl">SAVOL <span id="t2n">1</span>/10</span><div class="tpbw"><div class="tpb" id="t2pb"></div></div><span class="tps">✅<span id="t2c">0</span> ❌<span id="t2w">0</span></span><span class="tpt" id="t2tm">⏱ 30</span></div>
+    <div class="tqb"><div class="tqm" id="t2mt">SAVOL 1</div><div class="tqt" id="t2qt"></div><div class="tqop" id="t2op"></div><button class="tnx" id="t2nx" onclick="nextQ(2)">Keyingi savol →</button></div>
+  </div>
+  <div id="t2r" style="display:none"></div>
+</div>
+
+<!-- ═══ TEST 3 ═══ -->
+<div class="sec" id="tab-t3">
+  <div class="stitle">⚙️ 3-Test: Buxgalteriya O'tkazmalari</div>
+  <p class="ssub">10 ta murakkab provodka savoli. To'g'ri o'tkazmani toping! 30 soniya.</p>
+  <div class="tst" id="t3s"><div class="ti">⚙️</div><h2>O'tkazmalar Testi</h2><p>Buxgalteriya o'tkazmalari (provodkalar),<br>Debet va Kredit schyotlarni tanlash.<br>Har bir savol uchun 30 soniya!</p><button class="sbtn" onclick="startT(3)">▶️ Testni Boshlash</button></div>
+  <div class="ta" id="t3a">
+    <div class="tpr"><span class="tpl">SAVOL <span id="t3n">1</span>/10</span><div class="tpbw"><div class="tpb" id="t3pb"></div></div><span class="tps">✅<span id="t3c">0</span> ❌<span id="t3w">0</span></span><span class="tpt" id="t3tm">⏱ 30</span></div>
+    <div class="tqb"><div class="tqm" id="t3mt">SAVOL 1</div><div class="tqt" id="t3qt"></div><div class="tqop" id="t3op"></div><button class="tnx" id="t3nx" onclick="nextQ(3)">Keyingi savol →</button></div>
+  </div>
+  <div id="t3r" style="display:none"></div>
+</div>
+
+<!-- MODAL -->
+<div class="qm" id="qMod">
+  <div class="qb">
+    <div class="qhd">
+      <div class="qnm" id="qMn">SAVOL 1 / 20</div>
+      <div class="qtm" id="qMtm" style="--p:100%"><div class="qtmi" id="qMtn">20</div></div>
+    </div>
+    <div class="qtx" id="qMtx"></div>
+    <div class="qop" id="qMop"></div>
+    <div class="qfb" id="qMfb"></div>
+    <button class="qnx" id="qMnx" onclick="closeQ()">Davom etish →</button>
+  </div>
+</div>
+
+<!-- FX -->
+<div class="fwov" id="fwOv"></div>
+<div class="flov" id="flOv"></div>
+<button class="mbtn" id="mBtn" onclick="toggleM()" title="Musiqa">🔇</button>
+
+<script>
+// ═══════════════════════════════════════
+// DATA — WHEEL 20 QUESTIONS
+// ═══════════════════════════════════════
+const WQ=[
+  {q:"Ikki yoqlama yozuvda Dt jami nima bilan teng?",opts:["Kredit aylanma yig'indisi","Debet saldo yig'indisi","Boshlang'ich saldo jami","Yakuniy saldo jami"],ans:0,pts:100},
+  {q:"Kassaga naqd pul tushganda qaysi provodka?",opts:["Dt 5000 / Kt 9000","Dt 9000 / Kt 5000","Dt 5000 / Kt 6010","Dt 6010 / Kt 5000"],ans:0,pts:150},
+  {q:"Kreditga tovar olinganda qaysi provodka?",opts:["Dt 6010 / Kt 2900","Dt 2900 / Kt 6010","Dt 5100 / Kt 2900","Dt 2900 / Kt 5100"],ans:1,pts:200},
+  {q:"Mol yetkazuvchiga bank orqali to'langanda?",opts:["Dt 5100 / Kt 6010","Dt 6010 / Kt 5100","Dt 6010 / Kt 5000","Dt 5000 / Kt 6010"],ans:1,pts:200},
+  {q:"Ish haqi hisoblandi, to'lanmadi. Provodka?",opts:["Dt 6700 / Kt 9400","Dt 9400 / Kt 5100","Dt 9400 / Kt 6700","Dt 6700 / Kt 5100"],ans:2,pts:250},
+  {q:"Bankdan kredit olinib bank hisobiga tushdi?",opts:["Dt 7010 / Kt 5100","Dt 5100 / Kt 7010","Dt 5000 / Kt 7010","Dt 7010 / Kt 5000"],ans:1,pts:200},
+  {q:"Material sarflanib xarajat tan olinganda?",opts:["Dt 1000 / Kt 9100","Dt 9100 / Kt 5000","Dt 9100 / Kt 1000","Dt 5100 / Kt 9100"],ans:2,pts:250},
+  {q:"Xaridor avans naqd to'laganda provodka?",opts:["Dt 5000 / Kt 9000","Dt 9000 / Kt 5000","Dt 5000 / Kt 6300","Dt 6300 / Kt 5000"],ans:2,pts:150},
+  {q:"Tovar kreditga sotildi (debitor qarz). Provodka?",opts:["Dt 9000 / Kt 4800","Dt 4800 / Kt 9000","Dt 5100 / Kt 9000","Dt 9000 / Kt 5100"],ans:1,pts:300},
+  {q:"Soliq hisoblandi, to'lanmadi. Provodka?",opts:["Dt 9400 / Kt 6700","Dt 6400 / Kt 9400","Dt 9400 / Kt 6400","Dt 6700 / Kt 9400"],ans:2,pts:250},
+  {q:"Daromad schyoti davr oxirida yopilganda?",opts:["Dt 9900 / Kt 9000","Dt 9000 / Kt 9900","Dt 8700 / Kt 9000","Dt 9000 / Kt 8700"],ans:1,pts:300},
+  {q:"Sof foyda kapitalga o'tkazilganda provodka?",opts:["Dt 9900 / Kt 8700","Dt 8700 / Kt 9900","Dt 9000 / Kt 8700","Dt 8700 / Kt 9000"],ans:0,pts:300},
+  {q:"Kassadan bankga pul o'tkazilganda?",opts:["Dt 5000 / Kt 5100","Dt 5100 / Kt 5000","Dt 5100 / Kt 6010","Dt 6010 / Kt 5100"],ans:1,pts:150},
+  {q:"Avans bo'yicha xizmat ko'rsatildi (6-tur). Provodka?",opts:["Dt 5000 / Kt 9000","Dt 6300 / Kt 9000","Dt 9000 / Kt 6300","Dt 4800 / Kt 9000"],ans:1,pts:250},
+  {q:"Xarajat schyoti davr oxirida yopilganda?",opts:["Dt 9400 / Kt 9900","Dt 9900 / Kt 9400","Dt 9400 / Kt 8700","Dt 8700 / Kt 9400"],ans:1,pts:300},
+  {q:"Ta'sischi ustav kapitalini bank orqali kiritdi?",opts:["Dt 8300 / Kt 5100","Dt 5100 / Kt 8300","Dt 5000 / Kt 8300","Dt 8300 / Kt 5000"],ans:1,pts:200},
+  {q:"Bank kreditiga to'lov amalga oshirildi?",opts:["Dt 5100 / Kt 7010","Dt 7010 / Kt 5100","Dt 7010 / Kt 5000","Dt 5000 / Kt 7010"],ans:1,pts:200},
+  {q:"Qaysi operatsiyada xarajat tan OLINMAYDI?",opts:["Material sarflanib ketdi","Ish haqi hisoblandi","Pul berib tovar olindi","Ofis ijarasi to'landi"],ans:2,pts:300},
+  {q:"Naqd puldan bankka o'tkazish qaysi tur?",opts:["5-tur aktiv daromad","1-tur aktiv almashinuv","2-tur aktiv majburiyat","3-tur aktiv kamayish"],ans:1,pts:200},
+  {q:"Oddiy o'tkazma qanday tuziladi?",opts:["Bir Dt va bir Kt","Bir Dt bir necha Kt","Bir necha Dt bir Kt","Bir necha Dt bir necha Kt"],ans:0,pts:100}
+];
+
+// ═══════════════════════════════════════
+// DATA — TEST 1 (nazariy 10 ta)
+// ═══════════════════════════════════════
+const T1=[
+  {q:"Ikki yoqlama yozuv qoidasi nimani ta'minlaydi?",opts:["Aktivlar passivga tenglashadi","Dt yig'indisi Kt ga teng","Daromad xarajatdan katta","Saldo nol bo'lib qoladi"],ans:1},
+  {q:"O'tkazma (provodka) qanday belgilanadi?",opts:["Dt [schyot] / Kt [schyot]","Kt [schyot] / Dt [schyot]","Dt [schyot] = Kt [schyot]","Dt [schyot] + Kt [schyot]"],ans:0},
+  {q:"Oddiy o'tkazma va murakkab o'tkazma farqi?",opts:["Bir Dt bir Kt yoki ko'p","Debet va kredit o'rinlari","Summa katta yoki kichik","Schyot raqami farq qiladi"],ans:0},
+  {q:"Tranzit schyotlar qachon yopiladi?",opts:["Har oyning boshida yopiladi","Har davr oxirida yopiladi","Yil boshida nollanadi","Faqat audit vaqtida yopiladi"],ans:1},
+  {q:"Xarajat qachon tan olinadi?",opts:["Pul to'langan paytda tan","Resurs yo'q bo'lganda tan","Daromad olingan paytda","Qarz paydo bo'lmagan paytda"],ans:1},
+  {q:"7-tur operatsiyada nima sodir bo'ladi?",opts:["Aktiv ko'payib daromad tan","Aktiv kamayib xarajat tan","Majburiyat ko'payib xarajat","Majburiyat kamayib daromad"],ans:1},
+  {q:"Sinov balansi nima uchun tuziladi?",opts:["Daromadni soliq uchun hisoblash","Dt va Kt tengligini tekshirish","Schyotlar sonini aniqlash","Yakuniy saldo hisoblash"],ans:1},
+  {q:"2-tur operatsiyada balansga ta'sir qanday?",opts:["Aktiv va passiv ko'payadi","Aktiv va passiv kamayadi","Aktiv ichida almashinuv","Passiv ichida almashinuv"],ans:0},
+  {q:"Sof foyda provodkada qaysi schyotga o'tadi?",opts:["9000 Daromad schyotiga","9400 Xarajat schyotiga","8700 Kapital schyotiga","8300 Ustav kapitali schyoti"],ans:2},
+  {q:"6-tur operatsiyada nima sodir bo'ladi?",opts:["Aktiv ko'payib daromad tan","Majburiyat kamayib daromad","Aktiv kamayib xarajat tan","Majburiyat ko'payib xarajat"],ans:1}
+];
+
+// ═══════════════════════════════════════
+// DATA — TEST 2 (tanqidiy 10 ta)
+// ═══════════════════════════════════════
+const T2=[
+  {badge:"NOTO'G'RI PROVODKANI TOPING",q:"Kassaga pul tushdi. Quyidagi provodkalardan qaysi biri noto'g'ri?",opts:["Dt 5000 / Kt 9000","Dt 5000 / Kt 6300","Dt 5000 / Kt 7010","Dt 9000 / Kt 5000"],ans:3},
+  {badge:"XATONI TOPING",q:"«Pul to'lash = xarajat» fikrida xato nima?",opts:["Pul to'lash aktiv almashinuvi","Xarajat resurs sarfida tan","Qarz to'lash ham xarajat","Tovar olish ham xarajat"],ans:2},
+  {badge:"NIMA YETISHMAYAPTI?",q:"Provodkada: Dt 9400 / Kt ??? = 2 000 000. Ish haqi hisoblandi (to'lanmadi). ??? qaysi?",opts:["Kt 5100 Bank hisobi","Kt 6010 Mol yetkazuvchi","Kt 6700 Ish haqi qarzi","Kt 5000 Kassa schyoti"],ans:2},
+  {badge:"NOTO'G'RI FIKRNI TOPING",q:"Quyidagi fikrlardan qaysi biri noto'g'ri?",opts:["Murakkab provodkada Dt=Kt","Oddiy provodka 1 Dt + 1 Kt","Tranzit schyotlar yopilmaydi","Sinov balansida Dt=Kt tekshiriladi"],ans:2},
+  {badge:"XATO PROVODKANI TOPING",q:"Kreditga tovar olindi. Qaysi provodka xato?",opts:["Dt 2900 / Kt 6010","Dt Tovarlar / Kt Mol yetkazuvchi","Dt 6010 / Kt 2900","Aktiv ko'paydi majburiyat ko'paydi"],ans:2},
+  {badge:"NIMA YETISHMAYAPTI?",q:"Tranzit schyotlar yopilishida 3-qadam: Dt 9900 / Kt ??? (sof foyda). ??? qaysi?",opts:["Kt 9000 Daromad schyoti","Kt 9400 Xarajat schyoti","Kt 8700 Kapital schyoti","Kt 8300 Ustav kapitali"],ans:2},
+  {badge:"QANDAY TUZATAMIZ?",q:"Dt 6010 / Kt 5000 — mol yetkazuvchiga to'lov. Lekin bank orqali to'langan. Tuzatish?",opts:["Kt 5000 o'rniga Kt 5100","Dt 6010 o'rniga Dt 2900","Dt 6010 o'rniga Dt 9400","Kt 5000 o'rniga Kt 6700"],ans:0},
+  {badge:"NOTO'G'RI FIKRNI TOPING",q:"Quyidagi fikrlardan qaysi biri noto'g'ri?",opts:["Daromad schyoti 9000 raqamli","Xarajat schyoti 9400 raqamli","Yakuniy natija 9900 raqamli","Kapital schyoti 9100 raqamli"],ans:3},
+  {badge:"XATONI ANIQLANG",q:"«Avans olindi, xizmat ko'rsatilmadi» provodkasida xato nima?",opts:["Dt 5000 / Kt 9000 noto'g'ri","Dt 5000 / Kt 6300 to'g'ri","9000 o'rniga 6300 yozilishi kerak","6300 o'rniga 9000 yozilishi kerak"],ans:0},
+  {badge:"NOTO'G'RI JUFTNI TOPING",q:"Quyidagi juftliklardan qaysi biri noto'g'ri?",opts:["Dt 5100 / Kt 7010 — kredit olindi","Dt 9100 / Kt 1000 — material sarflandi","Dt 9900 / Kt 9000 — daromad yopildi","Dt 8700 / Kt 9900 — foyda kapitali"],ans:3}
+];
+
+// ═══════════════════════════════════════
+// DATA — TEST 3 (o'tkazmalar 10 ta)
+// ═══════════════════════════════════════
+const T3=[
+  {badge:"PROVODKA TANLANG",q:"Ta'sischi bank orqali ustav kapitalini kiritdi.",opts:["Dt 5100 / Kt 8300","Dt 8300 / Kt 5100","Dt 5000 / Kt 8300","Dt 8300 / Kt 5000"],ans:0},
+  {badge:"PROVODKA TANLANG",q:"Do'kondan naqd pul bilan tovar sotib olindi.",opts:["Dt 5000 / Kt 2900","Dt 2900 / Kt 5000","Dt 2900 / Kt 6010","Dt 6010 / Kt 2900"],ans:1},
+  {badge:"PROVODKA TANLANG",q:"Tovar sotildi, naqd pul olindi (daromad).",opts:["Dt 9000 / Kt 5000","Dt 5000 / Kt 9000","Dt 4800 / Kt 9000","Dt 9000 / Kt 4800"],ans:1},
+  {badge:"PROVODKA TANLANG",q:"Sotilgan tovar tannarxi hisobdan chiqarildi.",opts:["Dt 2900 / Kt 9100","Dt 9100 / Kt 2900","Dt 9400 / Kt 2900","Dt 2900 / Kt 9400"],ans:1},
+  {badge:"PROVODKA TANLANG",q:"Ofis ijarasi bank orqali to'landi (xarajat).",opts:["Dt 5100 / Kt 9400","Dt 9400 / Kt 6700","Dt 9400 / Kt 5100","Dt 6700 / Kt 9400"],ans:2},
+  {badge:"PROVODKA TANLANG",q:"Ish haqi bank kartasiga o'tkazildi (to'landi).",opts:["Dt 9400 / Kt 5100","Dt 6700 / Kt 5100","Dt 5100 / Kt 6700","Dt 6700 / Kt 9400"],ans:1},
+  {badge:"PROVODKA TANLANG",q:"Daromad solig'i hisoblandi, to'lanmadi.",opts:["Dt 9400 / Kt 5100","Dt 5100 / Kt 6400","Dt 9400 / Kt 6400","Dt 6400 / Kt 9400"],ans:2},
+  {badge:"PROVODKA TANLANG",q:"Davr oxirida xarajat schyoti yopildi.",opts:["Dt 9400 / Kt 9900","Dt 9900 / Kt 9400","Dt 9400 / Kt 8700","Dt 8700 / Kt 9400"],ans:1},
+  {badge:"PROVODKA TANLANG",q:"Davr oxirida daromad schyoti yopildi.",opts:["Dt 9000 / Kt 9900","Dt 9900 / Kt 9000","Dt 9000 / Kt 8700","Dt 8700 / Kt 9000"],ans:0},
+  {badge:"PROVODKA TANLANG",q:"Sof foyda taqsimlanmagan foydaga o'tkazildi.",opts:["Dt 8700 / Kt 9900","Dt 9900 / Kt 8700","Dt 9000 / Kt 8700","Dt 8700 / Kt 9000"],ans:1}
+];
+
+// ═══════════════════════════════════════
+// AUDIO
+// ═══════════════════════════════════════
+let actx=null,mOn=false,bgTmr=null,bgI=0;
+const bgM=[[523,.3],[587,.3],[659,.3],[698,.3],[784,.6],[698,.3],[659,.3],[587,.3],[523,.3],[494,.3],[523,.6],[0,.3]];
+function getAC(){if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();return actx}
+function tone(f,d,t='sine',v=.3,dl=0){const c=getAC(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type=t;o.frequency.value=f;g.gain.setValueAtTime(0,c.currentTime+dl);g.gain.linearRampToValueAtTime(v,c.currentTime+dl+.01);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+dl+d);o.start(c.currentTime+dl);o.stop(c.currentTime+dl+d+.1)}
+function sOk(){[523,659,784,1047].forEach((f,i)=>tone(f,.25,'sine',.22,i*.1));[523,659,784].forEach(f=>tone(f,.6,'sine',.14,.45))}
+function sNo(){tone(200,.15,'sawtooth',.3);tone(150,.3,'sawtooth',.3,.15)}
+function sTm(){tone(800,.1,'square',.2);tone(600,.1,'square',.2,.12);tone(400,.2,'square',.2,.24)}
+function bgPlay(){if(!mOn)return;const[f,d]=bgM[bgI%bgM.length];bgI++;if(f>0)tone(f,d*.85,'sine',.07);bgTmr=setTimeout(bgPlay,d*510)}
+function startM(){mOn=true;document.getElementById('mBtn').textContent='🔊';bgPlay()}
+function stopM(){mOn=false;clearTimeout(bgTmr);bgTmr=null;document.getElementById('mBtn').textContent='🔇'}
+function toggleM(){mOn?stopM():startM()}
+
+// ═══════════════════════════════════════
+// FIREWORKS
+// ═══════════════════════════════════════
+function fireworks(){
+  const ov=document.getElementById('fwOv');ov.innerHTML='';ov.classList.add('on');
+  const C=['#f0a500','#3b82f6','#22c55e','#ef4444','#8b5cf6','#ec4899','#fff'];
+  const cx=window.innerWidth/2,cy=window.innerHeight/2;
+  for(let b=0;b<5;b++) setTimeout(()=>{
+    const bx=cx+(Math.random()-.5)*400,by=cy+(Math.random()-.5)*300;
+    for(let i=0;i<22;i++){
+      const el=document.createElement('div');el.className='sp';
+      el.style.cssText=`left:${bx}px;top:${by}px;background:${C[~~(Math.random()*C.length)]};width:${4+Math.random()*8}px;height:${4+Math.random()*8}px`;
+      const a=Math.random()*Math.PI*2,r=80+Math.random()*150;
+      el.style.setProperty('--dx',Math.cos(a)*r+'px');el.style.setProperty('--dy',Math.sin(a)*r+'px');
+      ov.appendChild(el);
+    }
+  },b*200);
+  const fl=document.getElementById('flOv');fl.classList.add('on');
+  setTimeout(()=>fl.classList.remove('on'),150);
+  setTimeout(()=>{ov.classList.remove('on');ov.innerHTML=''},1900);
+}
+
+// ═══════════════════════════════════════
+// TABS
+// ═══════════════════════════════════════
+const TABS=['info','flash','wheel','t1','t2','t3'];
+function showTab(id){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.tb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tab-'+id).classList.add('on');
+  document.querySelectorAll('.tb')[TABS.indexOf(id)].classList.add('on');
+}
+
+// ═══════════════════════════════════════
+// WHEEL
+// ═══════════════════════════════════════
+const WCOL=['#1a56b0','#f0a500','#16a34a','#dc2626','#7c3aed','#0891b2','#ea580c','#be185d','#0d9488','#65a30d'];
+const WLBL=['100','150','200','250','300','200','150','100','250','200'];
+let wAng=0,wSpin=false,wUsed=[],wCor=0,wWrg=0,wScr=0,wCurQ=null,wTmr=null;
+
+function drawW(a){
+  const cv=document.getElementById('wCv'),ctx=cv.getContext('2d');
+  const cx=cv.width/2,cy=cv.height/2,r=cx-5,n=10,sl=Math.PI*2/n;
+  ctx.clearRect(0,0,cv.width,cv.height);
+  for(let i=0;i<n;i++){
+    const s=a+i*sl,e=s+sl;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,s,e);ctx.closePath();
+    ctx.fillStyle=WCOL[i];ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(s+sl/2);ctx.textAlign='right';
+    ctx.fillStyle='#fff';ctx.font='bold 13px Montserrat,sans-serif';
+    ctx.fillText(WLBL[i],r-10,5);ctx.restore();
+  }
+  ctx.beginPath();ctx.arc(cx,cy,26,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();
+  ctx.strokeStyle='#e2e8f0';ctx.lineWidth=3;ctx.stroke();
+  ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.strokeStyle='#1a56b0';ctx.lineWidth=4;ctx.stroke();
+}
+
+function spinW(){
+  if(wSpin)return;if(wUsed.length>=WQ.length){document.getElementById('wDone').style.display='block';return}
+  getAC();wSpin=true;document.getElementById('spinBtn').disabled=true;
+  const fin=(5+~~(Math.random()*5))*Math.PI*2+Math.random()*Math.PI*2;
+  const dur=3000+Math.random()*1000;let t0=null;
+  (function anim(ts){if(!t0)t0=ts;const pr=Math.min((ts-t0)/dur,1),ease=1-Math.pow(1-pr,4);
+  wAng=ease*fin;drawW(wAng);pr<1?requestAnimationFrame(anim):(wSpin=false,showWQ())})(performance.now());
+}
+
+function showWQ(){
+  const rem=WQ.filter((_,i)=>!wUsed.includes(i));
+  if(!rem.length){document.getElementById('wDone').style.display='block';document.getElementById('spinBtn').disabled=false;return}
+  const pick=rem[~~(Math.random()*rem.length)];wUsed.push(WQ.indexOf(pick));
+  wCurQ={...pick};openModal(wCurQ,wUsed.length);
+}
+
+function openModal(q,num){
+  document.getElementById('qMn').textContent=`SAVOL ${num} / 20`;
+  document.getElementById('qMtx').textContent=q.q;
+  document.getElementById('qMfb').className='qfb';
+  document.getElementById('qMnx').className='qnx';
+  const op=document.getElementById('qMop');op.innerHTML='';
+  ['A','B','C','D'].forEach((l,i)=>{
+    const d=document.createElement('div');d.className='qo';
+    d.innerHTML=`<div class="ol">${l}</div><span>${q.opts[i]}</span>`;
+    d.onclick=()=>ansW(i,q.ans,q.pts,d);op.appendChild(d);
+  });
+  document.getElementById('qMod').classList.add('on');
+  startWTmr(20);
+}
+
+function startWTmr(s){
+  clearInterval(wTmr);let rem=s;
+  const inn=document.getElementById('qMtn'),circ=document.getElementById('qMtm');
+  function tick(){
+    inn.textContent=rem;const p=(rem/s)*100;
+    circ.style.background=`conic-gradient(${rem>8?'#1a56b0':'#dc2626'} ${p}%,#e2e8f0 0%)`;
+    if(rem<=0){clearInterval(wTmr);sTm();timeUpW();}rem--;
+  }
+  tick();wTmr=setInterval(tick,1000);
+}
+
+function timeUpW(){
+  document.getElementById('qMop').querySelectorAll('.qo').forEach(o=>o.classList.add('off'));
+  document.getElementById('qMop').querySelectorAll('.qo')[wCurQ.ans].classList.add('ok');
+  wWrg++;updW();const fb=document.getElementById('qMfb');
+  fb.textContent='⏰ Vaqt tugadi!';fb.style.color='#dc2626';fb.className='qfb on';
+  document.getElementById('qMnx').className='qnx on';
+}
+
+function ansW(ch,cor,pts,el){
+  clearInterval(wTmr);
+  document.getElementById('qMop').querySelectorAll('.qo').forEach(o=>o.classList.add('off'));
+  const fb=document.getElementById('qMfb');
+  if(ch===cor){el.classList.add('ok');wCor++;wScr+=pts;updW();sOk();fireworks();fb.textContent=`✅ To'g'ri! +${pts} ball`;fb.style.color='#16a34a'}
+  else{el.classList.add('no');document.getElementById('qMop').querySelectorAll('.qo')[cor].classList.add('ok');wWrg++;updW();sNo();fb.textContent="❌ Noto'g'ri!";fb.style.color='#dc2626'}
+  fb.className='qfb on';document.getElementById('qMnx').className='qnx on';
+}
+
+function closeQ(){document.getElementById('qMod').classList.remove('on');clearInterval(wTmr);document.getElementById('spinBtn').disabled=false;if(wUsed.length>=WQ.length)document.getElementById('wDone').style.display='block'}
+function updW(){
+  document.getElementById('wQ').textContent=`${wUsed.length} / 20`;
+  document.getElementById('wC').textContent=wCor;document.getElementById('wW').textContent=wWrg;
+  document.getElementById('wS').textContent=wScr;document.getElementById('wBig').textContent=wScr;
+  document.getElementById('wPb').style.width=(wUsed.length/20*100)+'%';
+}
+function resetW(){wUsed=[];wCor=0;wWrg=0;wScr=0;updW();document.getElementById('wDone').style.display='none';document.getElementById('spinBtn').disabled=false}
+
+// ═══════════════════════════════════════
+// TESTS
+// ═══════════════════════════════════════
+const TDB={1:T1,2:T2,3:T3};
+const TST={};
+
+function startT(n){
+  TST[n]={qs:TDB[n],cur:0,cor:0,wrg:0,tmr:null,done:false};
+  document.getElementById(`t${n}s`).style.display='none';
+  document.getElementById(`t${n}a`).classList.add('on');
+  document.getElementById(`t${n}r`).style.display='none';
+  renderQ(n);
+}
+
+function renderQ(n){
+  const s=TST[n],q=s.qs[s.cur],tot=s.qs.length;
+  document.getElementById(`t${n}n`).textContent=s.cur+1;
+  document.getElementById(`t${n}pb`).style.width=((s.cur/tot)*100)+'%';
+  document.getElementById(`t${n}c`).textContent=s.cor;
+  document.getElementById(`t${n}w`).textContent=s.wrg;
+  const mt=document.getElementById(`t${n}mt`);
+  if((n===2||n===3)&&q.badge)mt.innerHTML=`<span class="${n===2?'bg2':'bg3'}">${q.badge}</span>`;
+  else mt.textContent=`SAVOL ${s.cur+1} / ${tot}`;
+  document.getElementById(`t${n}qt`).textContent=q.q;
+  const op=document.getElementById(`t${n}op`);op.innerHTML='';
+  ['A','B','C','D'].forEach((l,i)=>{
+    const d=document.createElement('div');d.className='tqo';
+    d.innerHTML=`<div class="tl">${l}</div><span>${q.opts[i]}</span>`;
+    d.onclick=()=>ansT(n,i,d);op.appendChild(d);
+  });
+  document.getElementById(`t${n}nx`).className='tnx';
+  s.done=false;startTTmr(n,30);
+}
+
+function startTTmr(n,s){
+  const st=TST[n];clearInterval(st.tmr);let rem=s;
+  const tm=document.getElementById(`t${n}tm`);
+  function tick(){
+    tm.textContent=`⏱ ${rem}`;tm.style.color=rem<=8?'#dc2626':'#1e293b';
+    if(rem<=0){clearInterval(st.tmr);if(!st.done){st.done=true;sTm();
+      const q=st.qs[st.cur];const ops=document.getElementById(`t${n}op`).querySelectorAll('.tqo');
+      ops.forEach(o=>o.classList.add('off'));ops[q.ans].classList.add('ok');
+      st.wrg++;document.getElementById(`t${n}w`).textContent=st.wrg;
+      tm.textContent='⏰ Vaqt!';document.getElementById(`t${n}nx`).className='tnx on';}}
+    rem--;
+  }
+  tick();st.tmr=setInterval(tick,1000);
+}
+
+function ansT(n,ch,el){
+  const st=TST[n];if(st.done)return;st.done=true;clearInterval(st.tmr);
+  const q=st.qs[st.cur];
+  document.getElementById(`t${n}op`).querySelectorAll('.tqo').forEach(o=>o.classList.add('off'));
+  if(ch===q.ans){el.classList.add('ok');st.cor++;sOk();fireworks()}
+  else{el.classList.add('no');document.getElementById(`t${n}op`).querySelectorAll('.tqo')[q.ans].classList.add('ok');st.wrg++;sNo()}
+  document.getElementById(`t${n}c`).textContent=st.cor;
+  document.getElementById(`t${n}w`).textContent=st.wrg;
+  document.getElementById(`t${n}nx`).className='tnx on';
+}
+
+function nextQ(n){const st=TST[n];st.cur++;st.cur>=st.qs.length?showRes(n):renderQ(n)}
+
+function showRes(n){
+  const st=TST[n];clearInterval(st.tmr);document.getElementById(`t${n}a`).classList.remove('on');
+  const tot=st.qs.length,pct=~~(st.cor/tot*100);
+  let stars='⭐',msg='';
+  if(pct>=90){stars='⭐⭐⭐⭐⭐';msg='Ajoyib! Siz haqiqiy professionalsiз!'}
+  else if(pct>=70){stars='⭐⭐⭐⭐';msg='Yaxshi natija! Davom eting!'}
+  else if(pct>=50){stars='⭐⭐⭐';msg='Yaxshi boshliq! Yana takrorlang.'}
+  else if(pct>=30){stars='⭐⭐';msg='Harakat qiling! Yana bir marta o\'qing.'}
+  else{stars='⭐';msg='Qayta o\'qib yana urinib ko\'ring!'}
+  const ico=pct>=70?'🏆':pct>=50?'🎯':'📚';
+  const nm=n===1?'Nazariy Test':n===2?'Tanqidiy Test':'O\'tkazmalar Testi';
+  document.getElementById(`t${n}r`).style.display='block';
+  document.getElementById(`t${n}r`).innerHTML=`<div class="rb"><div class="ri">${ico}</div><h2>${nm} Yakunlandi!</h2><div class="rst">${stars}</div><div class="rs">${pct}%</div><div class="rsb">To'g'ri: ${st.cor} / ${tot} &nbsp;·&nbsp; Noto'g'ri: ${st.wrg}</div><div class="rmsg">${msg}</div><button class="rbtn" onclick="retryT(${n})">🔄 Qayta urinish</button></div>`;
+  if(pct>=70){sOk();fireworks()}
+}
+
+function retryT(n){document.getElementById(`t${n}r`).style.display='none';document.getElementById(`t${n}s`).style.display='block'}
+
+// INIT
+drawW(wAng);
+</script>
+</body>
+</html>
